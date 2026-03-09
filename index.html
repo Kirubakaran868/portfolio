@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ganga S | Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f5f2;
+      --paper: #fffdf8;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --primary: #0f766e;
+      --primary-soft: #d9f5f1;
+      --accent: #f59e0b;
+      --line: #e5e7eb;
+      --shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 10%, #d4f4ef 0, transparent 35%),
+        radial-gradient(circle at 90% 0%, #fee4bf 0, transparent 32%),
+        var(--bg);
+      font-family: "Manrope", sans-serif;
+      line-height: 1.6;
+      padding: 28px 16px 32px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: rise 700ms ease forwards;
+    }
+
+    .card:nth-child(2) { animation-delay: 80ms; }
+    .card:nth-child(3) { animation-delay: 160ms; }
+    .card:nth-child(4) { animation-delay: 240ms; }
+    .card:nth-child(5) { animation-delay: 320ms; }
+
+    .hero {
+      display: grid;
+      gap: 18px;
+      padding: 28px;
+      background:
+        linear-gradient(120deg, rgba(15, 118, 110, 0.06), rgba(245, 158, 11, 0.08)),
+        var(--paper);
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-img {
+      width: 94px;
+      height: 94px;
+      border-radius: 20px;
+      border: 3px solid white;
+      object-fit: cover;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.13);
+    }
+
+    h1, h2, h3 {
+      font-family: "Space Grotesk", sans-serif;
+      line-height: 1.2;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      letter-spacing: 0.3px;
+    }
+
+    .role {
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .badge {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+
+    .about {
+      color: #334155;
+      max-width: 760px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 2px;
+    }
+
+    .btn {
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 220ms ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #0b5f58;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      color: var(--ink);
+      border-color: #cbd5e1;
+      background: #ffffffd1;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+    }
+
+    .section {
+      padding: 24px;
+    }
+
+    .section h2 {
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    .contact-list a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .contact-list a:hover {
+      text-decoration: underline;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .skill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #0f4f59;
+      background: #e7f8f5;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid #cdeee8;
+    }
+
+    .project {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px 14px 12px;
+      background: #ffffff;
+      margin-top: 8px;
+    }
+
+    .project h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .project p {
+      font-size: 0.95rem;
+      color: #374151;
+    }
+
+    .stack {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border-left: 3px solid #c6f0ea;
+      padding-left: 12px;
+    }
+
+    .timeline-item b {
+      color: #111827;
+      display: inline-block;
+      margin-bottom: 2px;
+    }
+
+    ul.clean {
+      margin-left: 18px;
+      color: #374151;
+      display: grid;
+      gap: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      padding: 4px 0 8px;
+    }
+
+    @keyframes rise {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding: 22px;
+      }
+
+      .section {
+        padding: 20px;
+      }
+
+      .identity {
+        align-items: flex-start;
+      }
+
+      .profile-img {
+        width: 84px;
+        height: 84px;
+        border-radius: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="card hero">
+      <div class="hero-top">
+        <div class="identity">
+          <img src="photo.jpg" class="profile-img" alt="Portrait of Ganga S">
+          <div>
+            <h1>Ganga S</h1>
+            <p class="role">Computer Science Student</p>
+          </div>
+        </div>
+        <span class="badge">Open to Internships</span>
+      </div>
+      <p class="about">
+        I am pursuing Computer Science at Renganayagi Varatharaj College of Engineering, focused on building practical web applications with clean user experience and reliable backend logic.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:s.ganga3333@gmail.com">Hire Me</a>
+        <a class="btn btn-outline" href="#projects">View Projects</a>
+      </div>
+    </header>
+
+    <section class="card section">
+      <h2>Contact</h2>
+      <div class="contact-list">
+        <div>Phone: 7845387881</div>
+        <div>Email: <a href="mailto:s.ganga3333@gmail.com">s.ganga3333@gmail.com</a></div>
+        <div>Location: Virudhunagar, Tamil Nadu</div>
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card section">
+        <h2>Projects</h2>
+        <div class="project" id="projects">
+          <h3>Online Driver Hiring System</h3>
+          <p>
+            Built a web platform that helps users register, search for verified drivers, and book them quickly through a streamlined interface.
+          </p>
+          <p class="stack"><b>Tech Stack:</b> HTML, CSS, SQLite, Python Flask</p>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>Skills</h2>
+        <div class="skills">
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">Python</span>
+          <span class="skill">SQLite</span>
+          <span class="skill">Flask</span>
+          <span class="skill">Teamwork</span>
+          <span class="skill">Leadership</span>
+          <span class="skill">Project Management</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="grid">
+      <section class="card section">
+        <h2>Education</h2>
+        <div class="timeline">
+          <article class="timeline-item">
+            <b>2024 - 2028</b>
+            <p>Renganayagi Varatharaj College of Engineering</p>
+            <p class="muted">CGPA: 7.5</p>
+          </article>
+          <article class="timeline-item">
+            <b>2023 - 2024</b>
+            <p>K.S.G GHSS</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card section">
+        <h2>Achievements & Languages</h2>
+        <ul class="clean">
+          <li>IBM SkillsBuild (2024 - 2025)</li>
+          <li>Online Certificate Course in Full Stack Development</li>
+          <li>Languages: Tamil, English</li>
+        </ul>
+      </section>
+    </div>
+
+    <footer>Portfolio Website | Ganga S</footer>
+  </main>
+</body>
+</html>
